@@ -1,37 +1,30 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: express-depl
+  name: redis-depl
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
-      app: express-pod
+      app: redis-pod
   template:
     metadata:
       labels:
-        app: express-pod
+        app: redis-pod
     spec:
       containers:
-      - image: mongo-express:1.0.2
-        name: express
-        env:
-        - name: ME_CONFIG_MONGODB_ADMINUSERNAME
-          value: "admin"
-        - name: ME_CONFIG_MONGODB_ADMINPASSWORD
-          value: "secret"
-        - name: ME_CONFIG_MONGODB_SERVER
-          value: "mongo-0.mongo-svc"
+      - image: redis:latest
+        name: redis
 ---
 
 apiVersion: v1
 kind: Service
 metadata:
-  name: express-svc
+  name: redis-svc
 spec:
   ports:
-  - port: 8081
+  - port: 6379
     protocol: TCP
-    targetPort: 8081
+    targetPort: 6379
   selector:
-    app: express-pod
+    app: redis-pod
